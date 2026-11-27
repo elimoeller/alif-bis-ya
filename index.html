@@ -179,6 +179,44 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .msg.err{color:var(--bad)}
 .msg.ok{color:var(--good);font-weight:700}
 
+/* Kurs */
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.plan .eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.plan h2{margin:0;font-size:1.15rem}
+.plan p{margin:0;max-width:62ch}
+.plan details{margin-top:6px}
+.plan summary{cursor:pointer;color:var(--accent);font-weight:700;font-size:.88rem}
+.plan ol{margin:8px 0 0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px;font-size:.9rem}
+.plan li.cur{font-weight:700}
+.plan .d{color:var(--muted);font-variant-numeric:tabular-nums}
+.kchap{display:flex;flex-direction:column;gap:8px}
+.kchap h2{margin:8px 0 0;font-size:1rem}
+.kchap h2 small{font-weight:400;color:var(--muted);margin-inline-start:6px}
+.klist{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.krow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 14px;border:0;border-top:1px solid var(--line);background:transparent;text-align:start;width:100%}
+.klist > :first-child{border-top:0}
+.krow .meta{display:flex;flex-direction:column;min-width:0}
+.krow .meta small{color:var(--muted);font-size:.8rem}
+.krow .ar{font-family:var(--f-ar);font-size:1.7rem;line-height:1.8;direction:rtl;text-align:end;max-width:60vw}
+.krow[aria-expanded="true"]{background:var(--accent-soft)}
+.wd{padding:12px 14px 16px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:10px;background:var(--surface)}
+.bw{display:flex;flex-direction:column;gap:4px}
+.bw .wl{font-family:var(--f-ar);font-size:1.25rem;direction:rtl;color:var(--muted)}
+.letters{display:flex;flex-wrap:wrap;gap:6px;direction:rtl}
+.lt{direction:ltr;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:4px 8px 6px;min-width:78px;max-width:120px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px}
+.lt .g{font-family:var(--f-ar);font-size:1.9rem;line-height:1.7;color:var(--accent)}
+.lt b{font-size:.76rem}
+.lt .s{font-size:.9rem;font-weight:700}
+.lt small{font-size:.68rem;color:var(--muted);line-height:1.25}
+.hint .letters{justify-content:center}
+.hint details{margin-top:8px}
+.hint summary{cursor:pointer;color:var(--accent);font-weight:700}
+.prompt.wordp.sent{font-size:2.2rem;line-height:2}
+.prompt.latin.sent{font-size:1.35rem;line-height:1.4}
+#wdet:empty{display:none}
+.wd .arx{font-family:var(--f-ar);font-size:1.4rem}
+#wdet{border:1px solid var(--accent);border-radius:12px;overflow:hidden}
+
 /* Seminar-Modus: klein, gedimmt, ohne Erklärtexte */
 body.seminar{font-size:13px}
 body.seminar .wrap{max-width:440px;gap:10px}
@@ -200,13 +238,16 @@ body.seminar .stage{padding:8px 10px}
   .prompt{font-size:5rem;min-height:7.5rem}
   .prompt.wordp{font-size:3.4rem}
   .stage{grid-template-columns:36px 1fr}
-  .sprev{grid-column:2;font-size:1.25rem}
+  .sprev{font-size:1.25rem}
+  .stage > .sb:last-child{grid-column:2;align-items:flex-start!important}
+  .prompt.wordp.sent{font-size:1.8rem}
 }
 @media (prefers-reduced-motion:no-preference){
   .opt,.cell,.stage,.wcard{transition:background .15s,border-color .15s}
 }
 </style>
 <script src="vendor/qrcode.js"></script>
+<script src="kurs-data.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -217,6 +258,7 @@ body.seminar .stage{padding:8px 10px}
     </div>
     <div class="hctl">
       <div class="seg" role="group" aria-label="Lernart">
+        <button data-app="kurs" aria-pressed="false">Kurs</button>
         <button data-app="path" aria-pressed="true">Lernpfad</button>
         <button data-app="free" aria-pressed="false">Frei</button>
       </div>
@@ -244,6 +286,17 @@ body.seminar .stage{padding:8px 10px}
         <div id="importBox"></div>
       </div>
     </div>
+  </section>
+
+  <section id="kursView" class="stagebody" hidden></section>
+
+  <section id="unitView" class="stagebody" hidden>
+    <div class="shead" id="uhead"></div>
+    <nav class="tabs" id="unitTabs" aria-label="Einheit">
+      <button data-ut="words">Wörter</button>
+      <button data-ut="practice">Üben</button>
+    </nav>
+    <div id="unitWords" class="stagebody"></div>
   </section>
 
   <section id="pathView"></section>
@@ -406,6 +459,8 @@ const bx=k=>box[k]||0;
 let app=store.get("ay-app","path");
 let freeTab=store.get("ay-ftab","learn"); if(!["learn","read","write","forms","syll","word"].includes(freeTab)) freeTab="learn";
 let stageN=store.get("ay-stage",null), stageTab=store.get("ay-stab","look");
+let kursUnit=store.get("ay-kunit",null), kursTab=store.get("ay-ktab","words");
+if(!["kurs","path","free"].includes(app)) app="path";
 let unl=store.get("ay-unl",1);
 let fGroups=store.get("ay-fg",[]), fPos=store.get("ay-fp",["ini","med","fin"]);
 let sel=0, streak=0, cfg=null, cur=null;
@@ -507,9 +562,48 @@ const GEN={
     const others=rnd(cfg.wordPool.filter(x=>x.tr!==w.tr)).slice(0,3);
     return {label:"Wörter",key:"w:"+w.tr,ok:w.tr,prompt:w.ar,wordp:true,hint:"Wie liest man das Wort?",
       opts:rnd([w,...others]).map(x=>({id:x.tr,html:x.tr})),
-      explain:"",after:`<b>${w.tr}</b> heißt „${w.de}“.`};
+      explain:"",hold:true,after:`<b>${w.tr}</b> heißt „${w.de}“.`+breakdownHTML(w.ar,true)};
+  },
+  kmean(last){
+    const it=pickW(cfg.items,x=>x.key,last);
+    const others=uniq(rnd(cfg.items.filter(x=>x.de!==it.de)),x=>x.de).slice(0,3);
+    return {label:"Bedeutung",key:it.key,ok:it.de,prompt:it.ar,wordp:true,sent:it.ar.length>14,hint:"Was heißt das?",
+      opts:rnd([it,...others]).map(x=>({id:x.de,html:x.de})),explain:"",hold:true,after:kAfter(it)};
+  },
+  kfind(last){
+    const it=pickW(cfg.items,x=>x.key,last);
+    const others=uniq(rnd(cfg.items.filter(x=>x.ar!==it.ar&&x.de!==it.de)),x=>x.ar).slice(0,3);
+    return {label:"Auf Arabisch",key:it.key,ok:it.ar,prompt:it.de,latin:true,sent:it.de.length>18,hint:"Welches ist das arabische Wort?",
+      opts:rnd([it,...others]).map(x=>({id:x.ar,html:`<span class="ar" lang="ar" style="font-size:${x.ar.length>14?"1.3rem":"1.8rem"}">${x.ar}</span>`})),explain:"",hold:true,after:kAfter(it)};
+  },
+  kread(last){
+    const it=pickW(cfg.items,x=>x.key,last);
+    const others=uniq(rnd(cfg.items.filter(x=>x.tr!==it.tr)),x=>x.tr).slice(0,3);
+    return {label:"Lesen",key:it.key,ok:it.tr,prompt:it.ar,wordp:true,sent:it.ar.length>14,hint:"Wie liest man das?",
+      opts:rnd([it,...others]).map(x=>({id:x.tr,html:x.tr})),explain:"",hold:true,after:kAfter(it)};
+  },
+  kpair(last){
+    const it=pickW(cfg.items,x=>x.key,last);
+    const others=rnd(cfg.items.filter(x=>x.ar!==it.ar)).slice(0,3);
+    return {label:"Gegenwart",key:it.key,ok:it.x[0],prompt:it.ar,wordp:true,hint:`${it.tr} (${it.de}): welche Gegenwartsform gehört dazu?`,
+      opts:rnd([it,...others]).map(x=>({id:x.x[0],html:`<span class="ar" lang="ar">${x.x[0]}</span>`})),explain:"",hold:true,
+      after:`<b>${it.tr}</b> → <span class="arx" lang="ar">${it.x[0]}</span> <b>${it.x[1]}</b> (${it.de})`+breakdownHTML(it.x[0],true)};
+  },
+  kdigit(last){
+    const it=pickW(cfg.items,x=>x.key,last);
+    const others=rnd(cfg.items.filter(x=>x.ar!==it.ar)).slice(0,3);
+    return {label:"Ziffern",key:it.key,ok:it.ar,prompt:toIndian(it.de),hint:"Welches Zahlwort passt zu dieser Ziffer?",
+      opts:rnd([it,...others]).map(x=>({id:x.ar,html:`<span class="ar" lang="ar">${x.ar}</span>`})),explain:"",hold:true,after:kAfter(it)};
   }
 };
+const KINDS_OK=()=>cfg.items&&cfg.items.length>=4;
+["kmean","kfind","kread","kpair","kdigit"].forEach(k=>AVAIL[k]=KINDS_OK);
+function uniq(a,f){const s=new Set();return a.filter(x=>{const k=f(x);if(s.has(k))return false;s.add(k);return true})}
+const toIndian=s=>String(s).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+function kAfter(it){
+  const x=typeof it.x==="string"?`<br><span class="mut">${it.x}</span>`:"";
+  return `<span class="arx" lang="ar">${it.ar}</span> <b>${it.tr}</b>: ${it.de}${x}`+breakdownHTML(it.ar,true);
+}
 
 function newQ(){
   const kinds=cfg.kinds.filter(([k])=>AVAIL[k]());
@@ -521,7 +615,7 @@ function newQ(){
   const q=GEN[wpick(kinds)](cur&&cur.key);
   cur={...q,done:false};
   const p=$("prompt");
-  p.textContent=q.prompt; p.className="prompt"+(q.latin?" latin":"")+(q.wordp?" wordp":"");
+  p.textContent=q.prompt; p.className="prompt"+(q.latin?" latin":"")+(q.wordp?" wordp":"")+(q.sent?" sent":"");
   p.setAttribute("lang",q.latin?"de":"ar");
   $("hint").innerHTML=q.hint;
   const o=$("opts"); o.innerHTML="";
@@ -546,7 +640,8 @@ function answer(b){
   $("hint").innerHTML=msg||cur.hint;
   $("next").hidden=false; renderStats();
   if(app==="path"&&stageN) renderStageHead();
-  if(ok&&!u){const q=cur;setTimeout(()=>{if(cur===q)newQ()},cur.after?1600:(document.body.classList.contains("seminar")?650:900))}
+  if(app==="kurs"&&kursUnit) renderUnitHead();
+  if(ok&&!u&&!cur.hold){const q=cur;setTimeout(()=>{if(cur===q)newQ()},cur.after?1600:(document.body.classList.contains("seminar")?650:900))}
 }
 function renderStats(){
   const k=cfg.keys||[];
@@ -657,28 +752,160 @@ function renderStageLook(){
 }
 function renderStageWords(){
   const s=STAGES[stageN-1], ws=stageWordsFor(s);
-  $("stageWords").innerHTML=`<p class="note">Erst selbst laut lesen, dann antippen zum Prüfen. Alle Wörter bestehen nur aus Buchstaben, die du bis hier kennst.</p>
-    <div class="wgrid">${ws.map((w,n)=>`<button class="wcard" data-n="${n}" aria-expanded="false"><span class="w" lang="ar">${w.ar}</span><span class="r">antippen</span></button>`).join("")}</div>`;
+  $("stageWords").innerHTML=`<p class="note">Erst selbst laut lesen, dann antippen zum Prüfen. Unten siehst du dann jeden Buchstaben einzeln.</p>
+    <div class="wgrid">${ws.map((w,n)=>`<button class="wcard" data-n="${n}" aria-expanded="false"><span class="w" lang="ar">${w.ar}</span><span class="r">antippen</span></button>`).join("")}</div>
+    <div id="wdet"></div>`;
   $("stageWords").querySelectorAll(".wcard").forEach(b=>b.onclick=()=>{
     const w=ws[+b.dataset.n], open=b.getAttribute("aria-expanded")!=="true";
+    $("stageWords").querySelectorAll(".wcard").forEach(o=>{o.setAttribute("aria-expanded","false");o.querySelector(".r").textContent="antippen"});
     b.setAttribute("aria-expanded",open); b.querySelector(".r").innerHTML=open?`<b>${w.tr}</b><br>${w.de}`:"antippen";
+    $("wdet").innerHTML=open?wordDetailHTML(w):"";
+    if(open) $("wdet").scrollIntoView({block:"nearest"});
   });
 }
 
+/* ---------- Buchstaben im Wort ---------- */
+const DIA_INFO={"َ":"a","ِ":"i","ُ":"u","ْ":"","ّ":"","ً":"an","ٌ":"un","ٍ":"in","ٰ":"ā"};
+const XL={"أ":["Alif mit Hamza","ʾ",0],"إ":["Alif mit Hamza unten","ʾ",0],"آ":["Alif mit Madda","ʾā",0],"ؤ":["Hamza auf Wāw","ʾ",0],
+  "ئ":["Hamza auf Yāʾ","ʾ",1],"ء":["Hamza","ʾ",0],"ة":["Tāʾ marbūṭa","a",0],"ى":["Alif maqṣūra","ā",0]};
+const SH="ّ",SK="ْ",FA="َ",KA="ِ",DA="ُ",TA="ً";
+function letterInfo(ch){const l=byCh[ch];if(l)return{name:l.name,c:l.c,tr:l.tr,join:l.join};const x=XL[ch];return x?{name:x[0],c:x[1],tr:x[1],join:!!x[2]}:null}
+function parseWord(w){
+  const out=[];
+  for(const c of w){
+    if(c in DIA_INFO){if(out.length)out[out.length-1].d.push(c);continue}
+    const info=letterInfo(c); if(info) out.push({ch:c,d:[],info});
+  }
+  return out;
+}
+function analyzeWord(word){
+  const ls=parseWord(word), n=ls.length, voc=ls.some(x=>x.d.length), s=ls.map(x=>x.ch).join("");
+  let art=-1;
+  if(n>2&&s.startsWith("ال")) art=0; else if(n>3&&/^[وفب]ال/.test(s)) art=1;
+  const res=[];
+  ls.forEach((x,i)=>{
+    const prevJ=i>0&&ls[i-1].info.join&&x.ch!=="ء", nextJ=x.info.join&&i<n-1&&ls[i+1].ch!=="ء";
+    const form=prevJ&&nextJ?"med":prevJ?"fin":nextJ?"ini":"iso";
+    const glyph=(prevJ?ZWJ:"")+x.ch+x.d.join("")+(nextJ?ZWJ:"");
+    const pv=i>0?ls[i-1].d:[], vow=x.d.map(k=>DIA_INFO[k]).find(Boolean)||"";
+    let snd, note="";
+    if(art>=0&&i===art){snd="a";note="Artikel al-"}
+    else if(art>=0&&i===art+1){const sun=i+1<n&&ls[i+1].d.includes(SH);snd=sun?"–":"l";note=sun?"Artikel, stumm vor Sonnenbuchstabe":"Artikel al-"}
+    else if(!voc){snd=x.info.tr}
+    else if(x.ch==="ا"&&i===0&&!x.d.length){snd="i";note="Hilfsvokal, kein Hamza"}
+    else if(x.ch==="ا"&&i===0){snd=vow;note="Hilfsvokal, kein Hamza"}
+    else if(x.ch==="ا"&&!x.d.length){if(pv.includes(TA)){snd="–";note="stumm nach -an"}else{snd="ā";note="Dehnung"}}
+    else if((x.ch==="و"||x.ch==="ي")&&!x.d.length&&i>0){
+      // Im Buch fehlt vor langem ī/ū oft das Vokalzeichen, z. B. وَزير = wazīr
+      const afterLong=res[i-1]&&res[i-1].note==="Dehnung", nextLong=i+1<n&&"اوي".includes(ls[i+1].ch)&&!ls[i+1].d.length;
+      if(pv.includes(FA)){snd=x.ch==="و"?"u":"i";note=x.ch==="و"?"Diphthong au":"Diphthong ai"}
+      else if(afterLong||nextLong||pv.includes(SK)) snd=x.info.c;
+      else{snd=x.ch==="و"?"ū":"ī";note="Dehnung"}
+    }
+    else if(x.ch==="ة"){snd=vow?"t"+vow:"(t)";note="Femininendung"}
+    else if(x.ch==="ى"){snd="ā";note="langes ā am Ende"}
+    else{
+      const c=x.d.includes(SH)?x.info.c+x.info.c:x.info.c; snd=c+vow;
+      if(x.d.includes(SH)) note="Šadda: doppelt"; else if(x.d.includes(SK)) note="Sukūn: kein Vokal";
+      if(x.d.includes(SK)&&(x.ch==="و"||x.ch==="ي")&&pv.includes(FA)){snd=x.ch==="و"?"u":"i";note=x.ch==="و"?"Diphthong au":"Diphthong ai"}
+    }
+    if(x.ch==="ل"&&i+1<n&&"اأإآ".includes(ls[i+1].ch)) note=(note?note+", ":"")+"bildet mit Alif لا";
+    res.push({glyph,name:x.info.name,snd,note,form});
+  });
+  return res;
+}
+function breakdownHTML(ar,compact){
+  const words=ar.replace(/[؟?!.،,:]/g," ").split(/\s+/).filter(w=>parseWord(w).length);
+  const row=w=>`<div class="letters">${analyzeWord(w).map(l=>`<div class="lt"><span class="g" lang="ar">${l.glyph}</span><b>${l.name}</b><span class="s">${l.snd}</span><small>${FL[l.form]}${l.note?" · "+l.note:""}</small></div>`).join("")}</div>`;
+  const body=words.length===1?row(words[0]):words.map(w=>`<div class="bw"><span class="wl" lang="ar">${w}</span>${row(w)}</div>`).join("");
+  if(!compact) return body;
+  return words.length===1?`<div style="margin-top:8px">${body}</div>`:`<details><summary>Buchstaben zeigen</summary>${body}</details>`;
+}
+function wordDetailHTML(w){
+  const x=w.x&&typeof w.x==="string"?`<br><span class="mut">${w.x}</span>`:Array.isArray(w.x)?`<br><span class="mut">Gegenwart: </span><span class="arx" lang="ar">${w.x[0]}</span> ${w.x[1]}`:"";
+  return `<div class="wd"><div><b>${w.tr}</b> · ${w.de}${x}</div>${breakdownHTML(w.ar)}</div>`;
+}
+
+/* ---------- Kurs ---------- */
+const KURS_KEYS=KURS.flatMap(u=>u.items.map((_,i)=>`k:${u.id}.${i}`));
+const kItems=u=>u.items.map((r,i)=>({ar:r[0],tr:r[1],de:r[2],x:r[3],key:`k:${u.id}.${i}`}));
+const unitById=id=>KURS.find(u=>u.id===id);
+const fmtD=s=>{const [y,m,d]=s.split("-");return `${d}.${m}.`};
+function currentPlan(){
+  const t=new Date(), iso=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`;
+  return KURS_PLAN.findIndex(p=>iso<=p.to);
+}
+function renderKurs(){
+  const ci=currentPlan(), cp=KURS_PLAN[ci];
+  const planHTML=`<div class="plan">
+    <span class="eyebrow">${cp?`Lernplan · diese Woche (${fmtD(cp.from)}–${fmtD(cp.to)})`:"Lernplan"}</span>
+    <h2>${cp?cp.title:"Semester geschafft"}</h2><p>${cp?cp.todo:"Viel Erfolg mit dem Ergebnis!"}</p>
+    <details><summary>Ganzen Plan bis zur Klausur anzeigen</summary><ol>${KURS_PLAN.map((p,i)=>`<li class="${i===ci?"cur":""}"><span class="d">${fmtD(p.from)}–${fmtD(p.to)}</span> ${p.title}: <span style="font-weight:400">${p.todo}</span></li>`).join("")}</ol></details>
+  </div>`;
+  const chaps=KURS_CHAPS.map(([c,title,pg])=>{
+    const us=KURS.filter(u=>u.chap===c);
+    return `<div class="kchap"><h2>${title}<small>${pg}</small></h2><ol class="path">${us.map(u=>{
+      const keys=kItems(u).map(x=>x.key), p=sure(keys), done=p===keys.length;
+      const prev=u.items.slice(0,3).map(r=>r[0]).join(" · ");
+      return `<li><button class="stage ${done?"done":"open"}" data-u="${u.id}">
+        <span class="num">${done?"✓":u.items.length}</span>
+        <span class="sb"><span class="st">${u.title}</span><span class="ss">${u.pages}${u.note?" · "+u.note:""}</span>
+        <span class="bar"><i style="width:${p/keys.length*100}%"></i></span></span>
+        <span class="sb" style="align-items:flex-end;gap:4px"><span class="sprev" lang="ar" style="font-size:1.1rem">${prev}</span><span class="pill ${done?"ok":""}">${p}/${keys.length}</span></span></button></li>`}).join("")}</ol></div>`;
+  }).join("");
+  $("kursView").innerHTML=`<p class="lead">Alles aus „Arabisch intensiv“, was ihr im Kurs gemacht habt. Tipp ein Wort an, dann siehst du jeden Buchstaben einzeln.</p>`+planHTML+chaps;
+  $("kursView").querySelectorAll(".stage").forEach(b=>b.onclick=()=>{kursUnit=b.dataset.u;kursTab="words";save();render();scrollTo(0,0)});
+}
+function renderUnitHead(){
+  const u=unitById(kursUnit), keys=kItems(u).map(x=>x.key), p=sure(keys);
+  $("uhead").innerHTML=`<button class="back" id="ubackBtn">← Kurs</button><h2>${u.title}</h2><p>${u.pages}${u.note?" · "+u.note:""}</p>
+    <div class="srow"><span class="bar"><i style="width:${p/keys.length*100}%"></i></span><span>${p}/${keys.length} sicher</span>${p===keys.length?`<span class="pill ok">Geschafft</span>`:""}</div>`;
+  $("ubackBtn").onclick=()=>{kursUnit=null;save();render()};
+}
+function renderUnitWords(){
+  const u=unitById(kursUnit), its=kItems(u);
+  $("unitWords").innerHTML=`<p class="note">Erst selbst lesen, dann antippen: Umschrift, Bedeutung und jeder Buchstabe einzeln.</p>
+    <div class="klist">${its.map((w,n)=>`<button class="krow" data-n="${n}" aria-expanded="false"><span class="meta"><b>${w.tr}</b><small>${w.de}</small></span><span class="ar" lang="ar">${w.ar}</span></button>`).join("")}</div>`;
+  $("unitWords").querySelectorAll(".krow").forEach(b=>b.onclick=()=>{
+    const open=b.getAttribute("aria-expanded")!=="true";
+    $("unitWords").querySelectorAll(".wd").forEach(d=>d.remove());
+    $("unitWords").querySelectorAll(".krow").forEach(o=>o.setAttribute("aria-expanded","false"));
+    if(open){b.setAttribute("aria-expanded","true");b.insertAdjacentHTML("afterend",wordDetailHTML(its[+b.dataset.n]))}
+  });
+}
+function kursCfg(u){
+  const items=kItems(u), w={kmean:3,kfind:2,kread:2,kpair:3,kdigit:2};
+  return {items,kinds:u.kinds.map(k=>[k,w[k]||1]),keys:items.map(x=>x.key),
+    tip:"<b>Tipp:</b> Lies jedes Wort erst laut, bevor du antippst. Laut lesen bleibt besser hängen als stilles Erkennen."};
+}
+
 /* ---------- Steuerung ---------- */
-function save(){store.set("ay-app",app);store.set("ay-ftab",freeTab);store.set("ay-stage",stageN);store.set("ay-stab",stageTab)}
+function save(){store.set("ay-app",app);store.set("ay-ftab",freeTab);store.set("ay-stage",stageN);store.set("ay-stab",stageTab);store.set("ay-kunit",kursUnit);store.set("ay-ktab",kursTab)}
 function render(){
   document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.app===app));
-  $("sub").textContent=app==="path"
+  $("sub").textContent=app==="kurs"
+    ?"Dein Kursbuch „Arabisch intensiv“: Vokabeln, Sätze und Lernplan bis zur Klausur."
+    :app==="path"
     ?"Sieben Tage, Schritt für Schritt: erst die Buchstaben, dann die Vokalzeichen, dann echte Wörter."
     :"Alles offen. Such dir selbst aus, was du üben willst.";
+  if(kursUnit&&!unitById(kursUnit)) kursUnit=null;
+  $("kursView").hidden=!(app==="kurs"&&!kursUnit);
+  $("unitView").hidden=!(app==="kurs"&&kursUnit);
   if(stageN&&(stageN>unl||stageN<1||stageN>7)) stageN=null;
   const inStage=app==="path"&&stageN;
   $("pathView").hidden=!(app==="path"&&!stageN);
   $("stageView").hidden=!inStage;
   $("freeView").hidden=app!=="free";
   let quiz=null;
-  if(app==="path"){
+  if(app==="kurs"){
+    if(!kursUnit) renderKurs();
+    else{
+      renderUnitHead();
+      document.querySelectorAll("#unitTabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ut===kursTab));
+      $("unitWords").hidden=kursTab!=="words";
+      if(kursTab==="words") renderUnitWords(); else quiz=kursCfg(unitById(kursUnit));
+    }
+  }else if(app==="path"){
     if(!stageN) renderPath();
     else{
       renderStageHead();
@@ -698,6 +925,7 @@ function render(){
 }
 document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{app=b.dataset.app;save();render()});
 document.querySelectorAll("#stageTabs button").forEach(b=>b.onclick=()=>{stageTab=b.dataset.st;save();render()});
+document.querySelectorAll("#unitTabs button").forEach(b=>b.onclick=()=>{kursTab=b.dataset.ut;save();render()});
 document.querySelectorAll("#freeTabs button").forEach(b=>b.onclick=()=>{freeTab=b.dataset.ft;save();render()});
 $("next").onclick=newQ;
 function setSem(on){document.body.classList.toggle("seminar",on);$("semBtn").setAttribute("aria-pressed",on);store.set("ay-sem",on)}
@@ -730,7 +958,7 @@ document.addEventListener("keydown",e=>{
 // Stände: je zwei Werte (0–4) in einem Zeichen. Reihenfolge: 28 Buchstaben, 9 Vokalzeichen, dann WORDS.
 // Wichtig: neue Wörter nur hinten an WORDS anhängen, sonst passen alte Codes nicht mehr.
 const B36="0123456789abcdefghijklmnopqrstuvwxyz";
-const syncKeys=()=>[...L.map(l=>String(l.i)),...HKEYS,...WORDS.map(w=>"w:"+w.tr)];
+const syncKeys=()=>[...L.map(l=>String(l.i)),...HKEYS,...WORDS.map(w=>"w:"+w.tr),...KURS_KEYS];
 const checkChar=raw=>B36[[...raw].reduce((a,c,i)=>(a+c.charCodeAt(0)*(i+1))%36,0)];
 function encodeProgress(){
   const ds=syncKeys().map(k=>bx(k)); if(ds.length%2) ds.push(0);
@@ -756,8 +984,8 @@ function decodeProgress(input){
 }
 function summarize(b,u,fin){
   const n=keys=>keys.filter(k=>(b[k]||0)>=3).length;
-  const ls=n(L.map(l=>String(l.i))), hs=n(HKEYS), ws=n(WORDS.map(w=>"w:"+w.tr));
-  return `${ls}/28 Buchstaben, ${hs}/9 Vokalzeichen und ${ws} Wörter sicher · ${fin?"alle Tage geschafft":"bis Tag "+u+" offen"}`;
+  const ls=n(L.map(l=>String(l.i))), hs=n(HKEYS), ws=n(WORDS.map(w=>"w:"+w.tr)), ks=n(KURS_KEYS);
+  return `${ls}/28 Buchstaben, ${hs}/9 Vokalzeichen, ${ws} Wörter und ${ks} Kurs-Einträge sicher · ${fin?"alle Tage geschafft":"bis Tag "+u+" offen"}`;
 }
 function openSync(){
   $("syncSec").hidden=false; $("syncBtn").setAttribute("aria-pressed","true");
