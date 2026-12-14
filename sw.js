@@ -1,6 +1,6 @@
 // Offline-Modus: alles beim ersten Besuch speichern, danach zuerst aus dem Speicher laden.
 // Bei jeder Änderung an der Seite VERSION hochzählen, damit Nutzer die neue Fassung bekommen.
-const VERSION="alif-v3";
+const VERSION="alif-v4";
 const ASSETS=[
  "./",
  "index.html",

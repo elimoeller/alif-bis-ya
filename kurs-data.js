@@ -184,6 +184,24 @@ const KURS=[
   ["أَنا اِسْمي إِلْياس.","anā ismī Ilyās.","Mein Name ist Elias."],["أَنا مِنْ أَلْمانِيا.","anā min Almāniyā.","Ich bin aus Deutschland."],
   ["أَنا أَلْمانِيّ.","anā almānī.","Ich bin Deutscher."],["أَنا مِنْ مَدينَة كولونِيا.","anā min madīnat Kūlūniyā.","Ich bin aus der Stadt Köln."],
   ["أَنا طالِب في بَرْلين.","anā ṭālib fī Barlīn.","Ich bin Student in Berlin."],["أَدْرُسُ اللّاهوت.","adrusu l-lāhūt.","Ich studiere Theologie."],
-  ["أُحِبُّ اللُّغَة العَرَبِيَّة.","uḥibbu l-luġa al-ʿarabiyya.","Ich mag die arabische Sprache."]]}
+  ["أُحِبُّ اللُّغَة العَرَبِيَّة.","uḥibbu l-luġa al-ʿarabiyya.","Ich mag die arabische Sprache."]]},
+ {id:"l1a",chap:"l1",title:"Sich verabschieden",pages:"S. 46",kinds:["kmean","kfind","kread"],
+  note:"Fast alles kommt von der Wurzel س-ل-م (Frieden, heil sein), wie hebräisch שָׁלוֹם.",items:[
+  ["طَيِّب … سَلامات!","ṭayyib … salāmāt!","Also gut … tschüss!"],["مَعَ السَّلامَة!","maʿa s-salāma!","Tschüss! (Antwort)"],
+  ["سَلام!","salām!","Tschüss!"],["بِالسَّلامَة!","bi-s-salāma!","Tschüss! (maghrebinisch)"],
+  ["السَّلامُ عَلَيْكُم!","as-salāmu ʿalaikum!","Auf Wiedersehen! (klassisch)"],["وَعَلَيْكُم السَّلام!","wa-ʿalaikum as-salām!","Auf Wiedersehen! (Antwort)"],
+  ["إِلى اللِّقاء!","ilā l-liqāʾ!","Auf Wiedersehen! (wörtl. bis zum Treffen)"],["فُرْصَة سَعيدَة!","furṣa saʿīda!","Es hat mich gefreut! / Ebenfalls!"]]},
+ {id:"l1v",chap:"l1",title:"Wortschatz 1. Lektion",pages:"S. 47",kinds:["kmean","kfind","kread"],
+  note:"Mit Pluralformen (ج = Plural). Viele Plurale bildet man im Wortinneren, die musst du einzeln lernen.",items:[
+  ["سائِح","sāʾiḥ","Tourist","Pl. سُوّاح suwwāḥ / سُيّاح suyyāḥ"],["بَلَد","balad","Land","Pl. بِلاد bilād"],
+  ["مَدينَة","madīna","Stadt","Pl. مُدُن mudun"],["عاصِمَة","ʿāṣima","Hauptstadt","Pl. عَواصِم ʿawāṣim"],
+  ["جامِعَة","ǧāmiʿa","Universität","Pl. جامِعات ǧāmiʿāt"],["مَدْرَسَة","madrasa","Schule","Pl. مَدارِس madāris"],
+  ["شَرِكَة","šarika","Firma","Pl. شَرِكات šarikāt"],["سَيِّد","sayyid","Herr","Pl. سادَة sāda"],
+  ["سَيِّدَة","sayyida","Frau (Anrede), Dame","Pl. سَيِّدات sayyidāt"],["آنِسَة","ānisa","Fräulein","Pl. آنِسات ānisāt"],
+  ["اِسْم","ism","Name","Pl. أَسْماء asmāʾ"],["يا …!","yā …!","Oh …! (Anrede)"],["لُغَة","luġa","Sprache","Pl. لُغات luġāt"],
+  ["دَرَسَ","darasa","studieren, lernen","Gegenwart: يَدْرُسُ yadrusu"],["اِشْتَغَلَ","ištaġala","arbeiten (als …)","Gegenwart: يَشْتَغِلُ yaštaġilu, mit كَـ ka- = als"],
+  ["كَريم يَدْرُسُ الطِّبّ.","Karīm yadrusu ṭ-ṭibb.","Karim studiert Medizin."],["أَنا أَشْتَغِلُ كَمُهَنْدِس.","anā aštaġilu ka-muhandis.","Ich arbeite als Ingenieur."],
+  ["مُهَنْدِس","muhandis","Ingenieur"],["عَمِلَ","ʿamila","arbeiten (Schriftarabisch)","Gegenwart: يَعْمَلُ yaʿmalu"],
+  ["خَدَمَ","ḫadama","arbeiten (maghrebinisch)","Gegenwart: يَخْدِمُ yaḫdimu"],["قَرَأَ","qaraʾa","lernen (maghrebinisch), eigentlich lesen","Gegenwart: يَقْرَأُ yaqraʾu"]]}
 ];
-const KURS_CHAPS=[["alpha","Das arabische Alphabet","S. 14–39"],["l1","Lektion 1 · Von Amman nach Damaskus","S. 40–45"],["me","Für dich","Vorstellung"]];
+const KURS_CHAPS=[["alpha","Das arabische Alphabet","S. 14–39"],["l1","Lektion 1 · Von Amman nach Damaskus","S. 40–47"],["me","Für dich","Vorstellung"]];
