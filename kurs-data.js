@@ -5,20 +5,25 @@
 // nichts umsortieren oder löschen, sonst passen alte Fortschritts-Codes nicht mehr.
 
 const KURS_PLAN=[
-  {from:"2026-11-30",to:"2026-12-06",title:"Alphabet-Kapitel festigen",
-   todo:"Wortschatz 1 und 2, Besonderheiten (Hamza, Madda, ة, ى). Dazu die Begrüßungen aus Lektion 1 auswendig."},
-  {from:"2026-12-07",to:"2026-12-13",title:"Lesen und Vorstellen",
-   todo:"Wortschatz 3 und 4, Ausdrücke und Sätze, Verben S. 32. „Über mich“ laut sprechen können."},
-  {from:"2026-12-14",to:"2026-12-20",title:"Lektion 1 bis S. 53",
-   todo:"Berufe, Studienfächer, Fragen stellen, Feminin, Artikel (Sonne/Mond), Adjektive, Herkunft (Nisba). Danach Seiten ab S. 54 schicken."},
-  {from:"2026-12-21",to:"2027-01-03",title:"Ferien und Portugal",
-   todo:"Nur 10 Minuten am Tag: Zahlen, Länder, Namen. Läuft auch offline im Flugzeug."},
-  {from:"2027-01-04",to:"2027-01-17",title:"Lektion 1: Grammatik",
-   todo:"Nominalsatz, Kasus, Personalpronomen, Gegenwart, Verneinung (S. 54–65)."},
-  {from:"2027-01-18",to:"2027-01-31",title:"Lektion 2, so weit der Kurs kommt",
-   todo:"Im Hotel Sultan: Dual, Plural, Adjektive, Zahlen bis 100. Seiten schicken, ich baue sie ein."},
-  {from:"2027-02-01",to:"2027-02-10",title:"Klausurphase",
-   todo:"Altklausur oder Probeklausur durchgehen. Jede Einheit im Kurs-Bereich auf „sicher“ bringen."}
+  // Aufholplan bis Portugal: 1,5 Std. pro Lerntag (3 × 30 Min.: App, von Hand schreiben, laut lesen)
+  // go: Einheiten zum direkten Öffnen. "p:3" = Lernpfad Tag 3, sonst Kurs-Einheit.
+  {from:"2026-12-15",to:"2026-12-15",title:"Tag 1 · Alphabet I",todo:"Lernpfad Tag 1 und 2: ب ت ث ن ي ا und د ذ ر ز و sicher erkennen.",go:["p:1","p:2"]},
+  {from:"2026-12-16",to:"2026-12-16",title:"Tag 2 · Kurstag",todo:"Nach dem Kurs nur 30 Minuten: Lernpfad Tag 3, die Vokalzeichen.",go:["p:3"]},
+  {from:"2026-12-17",to:"2026-12-17",title:"Tag 3 · Alphabet II",todo:"Lernpfad Tag 4 und 5: ج ح خ ك ل م und س ش ص ض ط ظ.",go:["p:4","p:5"]},
+  {from:"2026-12-18",to:"2026-12-18",title:"Tag 4 · Alphabet komplett",todo:"Lernpfad Tag 6 und 7: ع غ ف ق ه, dann alles gemischt. Danach geht alles schneller.",go:["p:6","p:7"]},
+  {from:"2026-12-19",to:"2026-12-19",title:"Tag 5 · Erste Wörter",todo:"Wortschatz 1 und Besonderheiten der Schrift: Hamza, Madda, لا, ى, ة.",go:["a1","a4"]},
+  {from:"2026-12-20",to:"2026-12-20",title:"Tag 6 · Zahlen",todo:"Wortschatz 2 und Zahlen 0 bis 12. Die Zahlen kommen im Test dran.",go:["a2","a12"]},
+  {from:"2026-12-21",to:"2026-12-21",title:"Tag 7 · Sätze lesen",todo:"Wortschatz 3 und 4, Ausdrücke und Sätze.",go:["a3","a6"]},
+  {from:"2026-12-22",to:"2026-12-22",title:"Tag 8 · Seite 40",todo:"Text und Dialog lesen, Wörter aus Text und Dialog. Ziel: S. 40 flüssig vorlesen.",go:["l1d","l1w"]},
+  {from:"2026-12-23",to:"2026-12-23",title:"Tag 9 · Dich vorstellen",todo:"Begrüßen und Vorstellen, Verabschieden, Über mich. Laut sprechen!",go:["l1r","l1a","me"]},
+  {from:"2026-12-24",to:"2026-12-26",title:"Weihnachten",todo:"Nur 10 Minuten am Tag: Zahlen oder Über mich wiederholen.",go:["a12","me"]},
+  {from:"2026-12-27",to:"2026-12-27",title:"Tag 10 · Vokabeln Lektion 1",todo:"Wortschatz 1. Lektion, Berufe, Studienfächer.",go:["l1v","l1b","l1s"]},
+  {from:"2026-12-28",to:"2026-12-28",title:"Tag 11 · Grammatik I",todo:"Fragen stellen, Feminin und Artikel (Sonnen- und Mondbuchstaben).",go:["l1q","l1g"]},
+  {from:"2026-12-29",to:"2026-12-29",title:"Tag 12 · Kursstand erreicht",todo:"Adjektive und Herkunft (Nisba). Danach bist du auf Stand S. 53.",go:["l1k","l1n"]},
+  {from:"2026-12-30",to:"2027-01-06",title:"Portugal",todo:"10 Minuten am Tag, gern im Flugzeug: Zahlen, Länder oder Nisba. Läuft auf der Website offline.",go:["a12","a11","l1n"]},
+  {from:"2027-01-07",to:"2027-01-17",title:"Lektion 1: Grammatik",todo:"Nominalsatz, Kasus, Personalpronomen, Gegenwart, Verneinung (S. 54–65). Seiten schicken, ich baue sie ein."},
+  {from:"2027-01-18",to:"2027-01-31",title:"Lektion 2",todo:"Im Hotel Sultan: Dual, Plural, Adjektive, Zahlen bis 100, so weit der Kurs kommt."},
+  {from:"2027-02-01",to:"2027-02-10",title:"Klausurphase",todo:"Altklausur durchgehen. Jede Einheit auf „sicher“ bringen, besonders die Zahlen.",go:["a12"]}
 ];
 
 const KURS=[

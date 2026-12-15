@@ -837,10 +837,13 @@ function currentPlan(){
 }
 function renderKurs(){
   const ci=currentPlan(), cp=KURS_PLAN[ci];
+  const range=p=>p.from===p.to?fmtD(p.from):`${fmtD(p.from)}–${fmtD(p.to)}`;
+  const goLabel=g=>g.startsWith("p:")?`Lernpfad Tag ${g.slice(2)}`:(unitById(g)||{}).title||g;
+  const goBtns=p=>p&&p.go?`<div class="frow" style="margin-top:4px">${p.go.map(g=>`<button class="chip" data-go="${g}">${goLabel(g)} →</button>`).join("")}</div>`:"";
   const planHTML=`<div class="plan">
-    <span class="eyebrow">${cp?`Lernplan · diese Woche (${fmtD(cp.from)}–${fmtD(cp.to)})`:"Lernplan"}</span>
-    <h2>${cp?cp.title:"Semester geschafft"}</h2><p>${cp?cp.todo:"Viel Erfolg mit dem Ergebnis!"}</p>
-    <details><summary>Ganzen Plan bis zur Klausur anzeigen</summary><ol>${KURS_PLAN.map((p,i)=>`<li class="${i===ci?"cur":""}"><span class="d">${fmtD(p.from)}–${fmtD(p.to)}</span> ${p.title}: <span style="font-weight:400">${p.todo}</span></li>`).join("")}</ol></details>
+    <span class="eyebrow">${cp?`Lernplan · ${cp.from===cp.to?"heute":"gerade dran"} (${range(cp)})`:"Lernplan"}</span>
+    <h2>${cp?cp.title:"Semester geschafft"}</h2><p>${cp?cp.todo:"Viel Erfolg mit dem Ergebnis!"}</p>${goBtns(cp)}
+    <details><summary>Ganzen Plan bis zur Klausur anzeigen</summary><ol>${KURS_PLAN.map((p,i)=>`<li class="${i===ci?"cur":""}"><span class="d">${range(p)}</span> ${p.title}: <span style="font-weight:400">${p.todo}</span></li>`).join("")}</ol></details>
   </div>`;
   const chaps=KURS_CHAPS.map(([c,title,pg])=>{
     const us=KURS.filter(u=>u.chap===c);
@@ -855,6 +858,12 @@ function renderKurs(){
   }).join("");
   $("kursView").innerHTML=`<p class="lead">Alles aus „Arabisch intensiv“, was ihr im Kurs gemacht habt. Tipp ein Wort an, dann siehst du jeden Buchstaben einzeln.</p>`+planHTML+chaps;
   $("kursView").querySelectorAll(".stage").forEach(b=>b.onclick=()=>{kursUnit=b.dataset.u;kursTab="words";save();render();scrollTo(0,0)});
+  $("kursView").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{
+    const g=b.dataset.go;
+    if(g.startsWith("p:")){const n=+g.slice(2);if(n>unl){unl=n;store.set("ay-unl",unl)}app="path";stageN=n;stageTab="look"}
+    else{kursUnit=g;kursTab="words"}
+    save();render();scrollTo(0,0);
+  });
 }
 function renderUnitHead(){
   const u=unitById(kursUnit), keys=kItems(u).map(x=>x.key), p=sure(keys);
