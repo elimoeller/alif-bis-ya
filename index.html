@@ -991,7 +991,9 @@ function openSync(){
   $("syncSec").hidden=false; $("syncBtn").setAttribute("aria-pressed","true");
   $("syncSum").textContent="Auf diesem Gerät: "+summarize(box,unl,store.get("ay-fin",false));
   const code=encodeProgress(); $("codeOut").value=code;
-  const url=location.origin+location.pathname+"#p="+code;
+  const onSite=location.hostname.endsWith("github.io");
+  const url=(onSite?location.origin+location.pathname:"https://elimoeller.github.io/alif-bis-ya/")+"#p="+code;
+  $("fileBtn").hidden=!onSite;
   try{
     if(typeof qrcode!=="function") throw 0;
     const q=qrcode(0,"M"); q.addData(url); q.make();
