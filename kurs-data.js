@@ -12,16 +12,16 @@ const KURS_PLAN=[
   {from:"2026-12-17",to:"2026-12-17",title:"Tag 3 · Zahlen",todo:"Wortschatz 2 und Zahlen 0 bis 12. Die Zahlen kommen im Test dran.",go:["a2","a12"]},
   {from:"2026-12-18",to:"2026-12-18",title:"Tag 4 · Sätze lesen",todo:"Wortschatz 3 und 4, Ausdrücke und Sätze.",go:["a3","a6"]},
   {from:"2026-12-19",to:"2026-12-19",title:"Tag 5 · Seite 40",todo:"Text und Dialog lesen, Wörter aus Text und Dialog. Ziel: S. 40 flüssig vorlesen.",go:["l1d","l1w"]},
-  {from:"2026-12-20",to:"2026-12-20",title:"Tag 6 · Dich vorstellen",todo:"Begrüßen und Vorstellen, Verabschieden, Über mich. Laut sprechen!",go:["l1r","l1a","me"]},
+  {from:"2026-12-20",to:"2026-12-20",title:"Tag 6 · Dich vorstellen",todo:"Begrüßen und Vorstellen, Verabschieden, Über mich. Laut sprechen!",go:["l1r","l1a","me","kl"]},
   {from:"2026-12-21",to:"2026-12-21",title:"Tag 7 · Vokabeln Lektion 1",todo:"Wortschatz 1. Lektion, Berufe, Studienfächer.",go:["l1v","l1b","l1s"]},
-  {from:"2026-12-22",to:"2026-12-22",title:"Tag 8 · Grammatik I",todo:"Fragen stellen, Feminin und Artikel (Sonnen- und Mondbuchstaben).",go:["l1q","l1g"]},
+  {from:"2026-12-22",to:"2026-12-22",title:"Tag 8 · Grammatik I",todo:"Fragen stellen, Feminin und Artikel (Sonnen- und Mondbuchstaben).",go:["l1q","l1g","kl"]},
   {from:"2026-12-23",to:"2026-12-23",title:"Tag 9 · Kursstand erreicht",todo:"Adjektive und Herkunft (Nisba). Danach bist du auf Stand S. 53.",go:["l1k","l1n"]},
   {from:"2026-12-24",to:"2026-12-26",title:"Weihnachten",todo:"Nur 10 Minuten am Tag: Zahlen oder Über mich wiederholen.",go:["a12","me"]},
   {from:"2026-12-27",to:"2026-12-29",title:"Festigen",todo:"Alles auf „sicher“ bringen, was noch nicht grün ist. Dazu S. 40–53 einmal laut lesen. Extra: Verben, Länder, Lehnwörter, Namen.",go:["a7","a11","a9","a5"]},
   {from:"2026-12-30",to:"2027-01-06",title:"Portugal",todo:"10 Minuten am Tag, gern im Flugzeug: Zahlen, Länder oder Nisba. Läuft auf der Website offline.",go:["a12","a11","l1n"]},
   {from:"2027-01-07",to:"2027-01-17",title:"Lektion 1: Grammatik",todo:"Nominalsatz, Kasus, Personalpronomen, Gegenwart, Verneinung (S. 54–65). Seiten schicken, ich baue sie ein."},
   {from:"2027-01-18",to:"2027-01-31",title:"Lektion 2",todo:"Im Hotel Sultan: Dual, Plural, Adjektive, Zahlen bis 100, so weit der Kurs kommt."},
-  {from:"2027-02-01",to:"2027-02-10",title:"Klausurphase",todo:"Altklausur durchgehen. Jede Einheit auf „sicher“ bringen, besonders die Zahlen.",go:["a12"]}
+  {from:"2027-02-01",to:"2027-02-10",title:"Klausurphase",todo:"Altklausur durchgehen. Jede Einheit auf „sicher“ bringen, besonders Zahlen und Fragen zur Person.",go:["a12","kl"]}
 ];
 
 const KURS=[
@@ -265,6 +265,24 @@ const KURS=[
   ["فِلَسْطينِيّ","filasṭīnī","palästinensisch, Palästinenser"],["فِلَسْطينِيَّة","filasṭīniyya","Palästinenserin"],["سورِيّ","sūrī","syrisch, Syrer"],["سورِيَّة","sūriyya","Syrerin"],
   ["سَعودِيّ","saʿūdī","saudisch, Saudi"],["سَعودِيَّة","saʿūdiyya","Saudi (w.)"],["يَمَنِيّ","yamanī","jemenitisch, Jemenit"],["يَمَنِيَّة","yamaniyya","Jemenitin"],
   ["عُمانِيّ","ʿumānī","omanisch, Omaner"],["عُمانِيَّة","ʿumāniyya","Omanerin"],["جَزائِرِيّ","ǧazāʾirī","algerisch, Algerier"],["جَزائِرِيَّة","ǧazāʾiriyya","Algerierin"],
-  ["أَلْمانِيّ","almānī","deutsch, Deutscher"],["أَلْمانِيَّة","almāniyya","Deutsche"],["هُوَ بوخومِيّ.","huwa Būḫūmī.","Er ist Bochumer."],["هِيَ جَزائِرِيَّة.","hiya ǧazāʾiriyya.","Sie ist Algerierin."]]}
+  ["أَلْمانِيّ","almānī","deutsch, Deutscher"],["أَلْمانِيَّة","almāniyya","Deutsche"],["هُوَ بوخومِيّ.","huwa Būḫūmī.","Er ist Bochumer."],["هِيَ جَزائِرِيَّة.","hiya ǧazāʾiriyya.","Sie ist Algerierin."]]},
+ {id:"kl",chap:"klausur",title:"Fragen und Antworten",pages:"S. 49, Übung 3",kinds:["kqa","kmean","kfind","kread"],xLabel:"Antwort",
+  note:"Klausurrelevant. Erst die Fragen an die junge Dame aus dem Buch, dann dieselben Fragen an einen Mann mit deinen eigenen Antworten.",items:[
+  ["ما اسْمُكِ؟","mā smuki?","Wie heißt du? (w.)",["أَنا كْريسْتينا.","anā Krīstīnā."]],
+  ["مِنْ أَيْنَ أَنْتِ؟","min aina anti?","Woher kommst du? (w.)",["مِنْ أَلْمانِيا.","min Almāniyā."]],
+  ["مِنْ أَيِّ مَدينَة أَنْتِ؟","min ayyi madīna anti?","Aus welcher Stadt bist du? (w.)",["مِنْ مَدينَة بوتْسْدام.","min madīnat Būtsdām."]],
+  ["ماذا تَشْتَغِلين؟","māḏā taštaġilīn?","Was arbeitest du? (w.)",["أَنا طالِبَة.","anā ṭāliba."]],
+  ["ماذا تَدْرُسين؟","māḏā tadrusīn?","Was studierst du? (w.)",["أَدْرُسُ الطِّبّ.","adrusu ṭ-ṭibb."]],
+  ["في أَيِّ جامِعَة تَدْرُسين؟","fī ayyi ǧāmiʿa tadrusīn?","An welcher Uni studierst du? (w.)",["في جامِعَة بَرْلين.","fī ǧāmiʿat Barlīn."]],
+  ["أَيْنَ تَسْكُنين؟","aina taskunīn?","Wo wohnst du? (w.)",["في بَيْت صَغير.","fī bait ṣaġīr."]],
+  ["مَعَ مَنْ تَسْكُنين؟","maʿa man taskunīn?","Mit wem wohnst du? (w.)",["مَعَ صاحِبَة.","maʿa ṣāḥiba."]],
+  ["ما اسْمُكَ؟","mā smuka?","Wie heißt du? (m.)",["أَنا اِسْمي إِلْياس.","anā ismī Ilyās."]],
+  ["مِنْ أَيْنَ أَنْتَ؟","min aina anta?","Woher kommst du? (m.)",["أَنا مِنْ أَلْمانِيا.","anā min Almāniyā."]],
+  ["مِنْ أَيِّ مَدينَة أَنْتَ؟","min ayyi madīna anta?","Aus welcher Stadt bist du? (m.)",["مِنْ مَدينَة كولونِيا.","min madīnat Kūlūniyā."]],
+  ["ماذا تَشْتَغِل؟","māḏā taštaġil?","Was arbeitest du? (m.)",["أَنا طالِب.","anā ṭālib."]],
+  ["ماذا تَدْرُس؟","māḏā tadrus?","Was studierst du? (m.)",["أَدْرُسُ اللّاهوت.","adrusu l-lāhūt."]],
+  ["في أَيِّ جامِعَة تَدْرُس؟","fī ayyi ǧāmiʿa tadrus?","An welcher Uni studierst du? (m.)",["في جامِعَة هومْبولْت في بَرْلين.","fī ǧāmiʿat Humbult fī Barlīn."]],
+  ["أَيْنَ تَسْكُن؟","aina taskun?","Wo wohnst du? (m.)",["في بَرْلين.","fī Barlīn."]],
+  ["مَعَ مَنْ تَسْكُن؟","maʿa man taskun?","Mit wem wohnst du? (m.)",["مَعَ صاحِب.","maʿa ṣāḥib."]]]}
 ];
-const KURS_CHAPS=[["alpha","Das arabische Alphabet","S. 14–39"],["l1","Lektion 1 · Von Amman nach Damaskus","S. 40–53"],["me","Für dich","Vorstellung"]];
+const KURS_CHAPS=[["klausur","Klausurrelevant","Fragen zur Person · Zahlen 0–12 unter „Das arabische Alphabet“"],["alpha","Das arabische Alphabet","S. 14–39"],["l1","Lektion 1 · Von Amman nach Damaskus","S. 40–53"],["me","Für dich","Vorstellung"]];
