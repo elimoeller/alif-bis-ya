@@ -19,8 +19,8 @@ const KURS_PLAN=[
   {from:"2026-12-24",to:"2026-12-26",title:"Weihnachten",todo:"Nur 10 Minuten am Tag: Zahlen oder Über mich wiederholen.",go:["a12","me"]},
   {from:"2026-12-27",to:"2026-12-29",title:"Festigen",todo:"Alles auf „sicher“ bringen, was noch nicht grün ist. Dazu S. 40–53 einmal laut lesen. Extra: Verben, Länder, Lehnwörter, Namen.",go:["a7","a11","a9","a5"]},
   {from:"2026-12-30",to:"2027-01-06",title:"Portugal",todo:"10 Minuten am Tag, gern im Flugzeug: Zahlen, Länder oder Nisba. Läuft auf der Website offline.",go:["a12","a11","l1n"]},
-  {from:"2027-01-07",to:"2027-01-17",title:"Lektion 1: Grammatik",todo:"Nominalsatz, Kasus, Personalpronomen, Gegenwart, Verneinung (S. 54–65). Seiten schicken, ich baue sie ein."},
-  {from:"2027-01-18",to:"2027-01-31",title:"Lektion 2",todo:"Im Hotel Sultan: Dual, Plural, Adjektive, Zahlen bis 100, so weit der Kurs kommt."},
+  {from:"2027-01-07",to:"2027-01-24",title:"Lektion 1: Rest (S. 54–65)",todo:"Nominalsatz, Kasus, Personalpronomen, Gegenwart, Verneinung. Damit ist der Teststoff komplett: Lektion 1 ganz plus Alphabet-Kapitel."},
+  {from:"2027-01-25",to:"2027-01-31",title:"Lektion 1 komplett wiederholen",todo:"Kein neuer Stoff mehr: Der Test geht nur bis Ende Lektion 1. S. 40–65 einmal laut lesen, alle Übungen ohne Lösung nochmal machen.",go:["kl","l1q","l1g","l1n"]},
   {from:"2027-02-01",to:"2027-02-10",title:"Klausurphase",todo:"Altklausur durchgehen. Jede Einheit auf „sicher“ bringen, besonders Zahlen und Fragen zur Person.",go:["a12","kl"]}
 ];
 
